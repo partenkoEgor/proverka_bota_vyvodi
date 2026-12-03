@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Проверка бота автозакрытия выводов
 // @namespace    proverka-bota-vyvodi
-// @version      0.4.0
+// @version      0.5.0
 // @description  Проверяет работу «Бот_ПК закрытия тикетов выводов» по правилам: для каждого тикета грузит историю и транзакцию из отчёта Withdrawal requests, сверяет 11 условий, находит ошибки бота и тикеты, которые бот должен был закрыть, но не закрыл. Ничего не меняет в тикетах — только читает и выгружает Excel.
 // @match        *://th-managment.com/*paymentsupport*
 // @match        *://my-managment.com/*paymentsupport*
@@ -502,7 +502,7 @@ window.__pbv_loaded = true;
 // ════════════════════════════════════════════════════
 // КОНФИГ ЗАПРОСОВ
 // ════════════════════════════════════════════════════
-var VERSION = '0.4.0';
+var VERSION = '0.5.0';
 var HISTORY_URL = '/admin/backoffice/paymentsupporthistory';
 var REPORT_URL = '/en/admin/report/requestwithdrawal';
 // Поля формы отчёта Withdrawal requests (как шлёт сама страница); заполнен только id.
@@ -626,8 +626,9 @@ function _applyCapture(url, payload){
 // CSS + HTML
 // ════════════════════════════════════════════════════
 GM_addStyle(`
-#pbv-fab{position:fixed;left:16px;bottom:174px;z-index:2147483647;display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;background:rgba(12,18,35,.9);border:1px solid rgba(90,170,255,.5);color:#a9d1ff;font:600 13px system-ui,Arial,sans-serif;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25);user-select:none;}
-#pbv-fab .dot{width:7px;height:7px;border-radius:50%;background:#5aa9ff;}
+#pbv-fab{position:fixed;left:16px;bottom:174px;z-index:2147483647;display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;background:rgba(12,18,35,.9);border:1px solid rgba(60,207,158,.55);color:#a7e9d3;font:600 13px system-ui,Arial,sans-serif;line-height:1.2;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25);user-select:none;white-space:nowrap;}
+#pbv-fab:hover{border-color:#3ccf9e;box-shadow:0 4px 14px rgba(0,0,0,.3),0 0 10px rgba(60,207,158,.35);}
+#pbv-fab .dot{width:7px;height:7px;border-radius:50%;background:#3ccf9e;flex-shrink:0;}
 #pbv-fab.running .dot{animation:pbvpulse 1.2s ease-in-out infinite;}
 @keyframes pbvpulse{0%,100%{opacity:1;}50%{opacity:.3;}}
 #pbv-wrap{position:fixed;inset:0;z-index:2147483646;background:rgba(4,8,18,.6);display:none;align-items:center;justify-content:center;}
